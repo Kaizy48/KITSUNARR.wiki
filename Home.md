@@ -7,7 +7,7 @@ Kitsunarr es un puente inteligente diseñado para integrar trackers privados con
 ### 📂 APARTADOS DE CONFIGURACIÓN
 
 #### 🚀 [[PRIMEROS PASOS]]
-Todo lo que necesitas para poner en marcha el contenedor. Genera tu **Clave API de Kitsunarr** para vincularlo con Sonarr y conoce los comandos básicos de reinicio.
+Todo lo que necesitas para poner en marcha el contenedor. Generar tu **Clave API de Kitsunarr** para vincularlo con Sonarr y agregar indexadores.
 
 #### 🧠 [[IA (INTELIGENCIA ARTIFICIAL)]]
 Configura tu proveedor (Gemini, OpenAI u Ollama). Utiliza el **Laboratorio de Diagnóstico** para realizar pings en tiempo real y personaliza el comportamiento del bot con tu propio **Prompt Maestro**.
