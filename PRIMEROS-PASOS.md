@@ -43,22 +43,18 @@ services:
 ---
 
 ## 🧪 Agregar Indexadores
-Una vez que el contenedor esté funcionando, accede a la interfaz web en `http://tu-ip:4080`. Luego deberemos pulsar el botón de "Añadir Indexador", seleccionamos Union Fansub y utilizamos el método para autenticarnos que queramos (altamente recomendado usar la cookie).
+Una vez que el contenedor esté funcionando, accede a la interfaz web en `http://tu-ip:4080`. Luego deberemos pulsar el botón de "Añadir Indexador", seleccionamos Union Fansub y utilizamos el método para autenticarnos que queramos (altamente recomendado usar Auto-Login).
 
 <img width="1275" height="656" alt="image" src="https://github.com/user-attachments/assets/302ea6bb-212a-4278-81a2-224357fcb452" />
 <img width="677" height="323" alt="image" src="https://github.com/user-attachments/assets/4903e0e8-91e2-4481-a1ee-1093e3f2400e" />
 
+Alternativamente podeís seguir estos pasos para obtener la cookie:
 1. Ve a `torrent.unionfansub.com` y asegúrate de estar logueado en tu navegador.
 2. Abre las herramientas de desarrollador (F12) -> Pestaña **Network** .
 3. Refresca la pagina con F5 y verás que aparecen muchos datos.
 4. En el dato browse.php tienes la cookie.
 5. Revisa que el formato es mybb[lastvisit]=xxxxxxxxxx; mybb[lastactive]=xxxxxxxxxx; loginattempts=X; mybbuser=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-**Nota:**
-Si te aparece el mensaje *"Error: No se pudo conectar al tracker: Revisa tu cookie"*, suele deberse a:
-- La cookie ha expirado (prueba a refrescar la página del tracker y obtener una nueva).
-- Se han incluido espacios o caracteres extra al pegar.
-- El campo "Auto-Login" todavía no es funcional para el login inicial, por lo que la cookie es el único puente válido ahora mismo.
 <img width="1174" height="107" alt="wiki_1" src="https://github.com/user-attachments/assets/81861e08-e807-4674-a308-73f70350c939" />
 
 
