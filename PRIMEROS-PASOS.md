@@ -15,8 +15,9 @@ Copia el contenido de `.env.example` a un nuevo archivo llamado `.env` y ajusta 
 # Puerto en el que accederás desde tu navegador
 KITSUNARR_PORT=4080
 
-# Ruta donde se guardará la base de datos
-KITSUNARR_CONFIG=./data
+# Ruta donde se guardará la base de datos y la llave maestra de cifrado
+KITSUNARR_DATA=/mnt/...
+KITSUNARR_SECRETS=/mnt/...
 
 # Zona horaria
 TZ=Europe/Madrid
@@ -34,10 +35,10 @@ services:
     ports:
       - "${KITSUNARR_PORT}:4080"
     environment:
-      - KITSUNARR_DATA_DIR=/app/data
       - TZ=${TZ}
     volumes:
-      - ${KITSUNARR_CONFIG}:/app/data
+      - ${KITSUNARR_DATA}:/app/data
+      - ${KITSUNARR_SECRETS}:/app/secrets
 ```
 
 ---
