@@ -1,59 +1,66 @@
 # IA (Inteligencia Artificial) 🧠
 
-Kitsunarr utiliza modelos de lenguaje de última generación para normalizar los títulos de los torrents, extrayendo temporadas, episodios y resoluciones de forma precisa, eliminando el "ruido" de los nombres de archivo.
+La IA es **opcional**. Sin ella, Kitsunarr identifica las fichas con un comparador determinista sobre tu biblioteca de Sonarr, que es el modo recomendado para empezar.
+
+Cuando la activas, la IA recibe el título y la sinopsis del tracker junto con una **lista cerrada de candidatos de Sonarr**, y solo puede elegir uno de ellos o responder que ninguno encaja. Después, Kitsunarr confirma la elección en Sonarr igual que sin IA. La IA no decide la temporada ni puede inventar un TVDB ID.
 
 ---
 
-## ⚙️ 1. Configuración Inicial
+## ⚙️ 1. Configuración
 
-Para activar el motor de IA, dirígete a la pestaña **Configuración** y busca el panel **"Conexión del Motor LLM"**.
+Ve a **Configuración › IA**:
 
-### Proveedores Soportados
-* **Google Gemini (Recomendado):** Rápido y eficiente. Requiere una API Key de Google AI Studio.
-* **OpenAI:** Compatible con modelos GPT-4 y GPT-3.5.
-* **Ollama (Local):** Ideal si prefieres privacidad total y tienes hardware propio. Debes introducir la URL de tu instancia (ej: `http://192.168.1.10:11434`).
+| Opción | Efecto |
+| --- | --- |
+| **Habilitar IA** | Permite usar la IA en acciones manuales (laboratorio, Lote IA, Limpiar con IA). Se aplica al guardar. |
+| **Procesamiento automático** | Permite que el worker use la IA en segundo plano. Requiere IA habilitada. |
+| **Proveedor** | Google Gemini, OpenAI u Ollama (local). |
+| **Modelo** | Nombre del modelo. En Ollama debe estar ya instalado; Kitsunarr no lo descarga. |
+| **Clave API del proveedor** | Para Gemini u OpenAI. |
+| **URL de Ollama** | Por ejemplo `http://ollama:11434`. |
+| **Perfil orientativo** | Propone límites para el modelo. No garantiza cuota ni disponibilidad. |
 
-> 💡 **Tip:** Asegúrate de pulsar el botón **"Guardar Configuración"** tras introducir tus credenciales. Algunos cambios pueden requerir un reinicio del sistema para inicializar el cliente de IA.
-
----
-
-## 🧪 2. El Laboratorio de IA
-
-El **Laboratorio de IA** es el centro de pruebas donde puedes validar que todo funciona correctamente antes de dejar que el sistema procese torrents reales.
-
-### Diagnóstico: Realizar un Ping
-Dentro del Laboratorio, ve a la pestaña de **Diagnóstico**. Aquí puedes probar la conexión directa con tu proveedor:
-1. Haz clic en **"Ejecutar Ping de IA"**.
-2. Verás una terminal en tiempo real que te indicará:
-    * El modelo que se está utilizando.
-    * El tiempo de respuesta (latencia) en milisegundos.
-    * Un mensaje de confirmación del proveedor.
-
-Si la terminal muestra un error, revisa tu API Key o la conexión de red del contenedor.
+<!-- Captura pendiente: bloque IA de Configuración 0.6.0 -->
 
 ---
 
-## 🔬 3. Simulador de Normalización
+## 🚦 2. Límites y consumo
 
-¿Quieres saber cómo interpretará la IA un título específico? Utiliza el simulador:
-1. Dirigete a configuración y activa el **"Motor General de IA"** o de otra forma no puedes realizar peticiones.
-2. Dirigete a "LABORATORIO Y DIAGNÓSTICO IA" y selecciona una de tus fichas en cache.
-3. Pulsa **"Procesar Ficha"**.
-4. La IA devolverá un objeto JSON con los datos extraídos. Si el resultado no es el esperado, puedes ajustar las instrucciones con la opción de configuración **Editar Prompt Custom**. ¡Altamente recomendado investigar como realizar las peticiones a la IA!
-<img width="1853" height="1297" alt="image" src="https://github.com/user-attachments/assets/fc14177b-478f-4062-b755-187cea37af49" />
+Los límites se aplican a **todos los proveedores, también a Ollama**, y se comprueban antes de enviar cada petición:
 
+* **Peticiones por minuto (RPM)**, en ventanas de 60 segundos.
+* **Tokens estimados por minuto (TPM)**. Es una estimación local, no la factura del proveedor.
+* **Peticiones por día (RPD)**, que se renuevan a las 00:00 UTC.
+
+`0` desactiva cada límite. Si usas Ollama sin restricciones, guarda `0` en los tres.
+
+* Una petición bloqueada por cuota no llega al proveedor.
+* Una petición enviada que falla también cuenta.
+* **Actualizar consumo** solo lee el estado local. **Reiniciar contadores** pone a cero el consumo sin cambiar los límites.
 
 ---
 
-## ✍️ 4. Editor de Prompt Maestro
+## 🧪 3. Laboratorio IA
 
-Kitsunarr te permite ser el "director" de la IA. 
-* Puedes añadir instrucciones personalizadas para que la IA priorice ciertos idiomas o ignore etiquetas específicas.
-* **Variables soportadas:** Puedes usar `{title}`, `{description}` y `{tvdb_candidates}` para dar contexto a la IA sobre qué está procesando.
-<img width="912" height="374" alt="image" src="https://github.com/user-attachments/assets/9d9a8f55-06c1-4786-b5fc-0031c60253a3" />
-<img width="1025" height="1183" alt="image" src="https://github.com/user-attachments/assets/60db09a8-e247-4e8a-bc70-44d9e24cd2fe" />
+En el menú lateral, **IA y automatización**:
+
+* **Diagnóstico (Ping):** prueba la conexión con el proveedor y el modelo. En Gemini y OpenAI consulta el modelo sin generar texto; en Ollama hace una inferencia real y consume cuota.
+* **Simulador de normalización:** elige una ficha de tu caché y pulsa **Procesar Ficha** para ver qué elegiría la IA. **No guarda nada**, aunque sí consume cuota.
+
+<!-- Captura pendiente: Laboratorio IA 0.6.0 -->
+
+---
+
+## ✍️ 4. Instrucciones personalizadas
+
+**Editar prompt personalizado** te permite añadir preferencias (idioma, estilo del título…).
+
+* El texto se envía como **preferencias**, junto con las reglas internas, que no se pueden sustituir.
+* Las variables `{title}`, `{description}` y `{tvdb_candidates}` **no se reemplazan**: el título, la sinopsis y los candidatos ya se envían siempre al modelo.
+* Máximo 4.000 caracteres. Dejar el campo vacío vuelve al comportamiento por defecto.
+* La respuesta del modelo debe ser JSON con `tvdb_id` (un candidato o `null`) y `translated_title`. Si el modelo devuelve otro ID o un formato distinto, la respuesta se descarta.
 
 ---
 
 ## ➡️ Siguientes pasos
-* [[METADATOS]]: Aprende a vincular TheTVDB para que la IA tenga referencias oficiales.
+* [[BIBLIOTECA Y FICHAS]]: usa **Lote IA** para reprocesar fichas concretas.
